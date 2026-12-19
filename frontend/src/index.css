@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f8f5ee;
+  --bg-surface: #fffdf8;
+  --brand-deep: #0c3322;
+  --brand-mid: #165237;
+  --brand-accent: #c46a26;
+  --brand-accent-soft: #f5e6d8;
+  --border-hairline: #ddd8cc;
+  --ink-primary: #18221c;
+  --ink-muted: #525d56;
+}
+
+@layer base {
+  html {
+    font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(196, 106, 38, 0.06), transparent 40%),
+      radial-gradient(circle at 88% 8%, rgba(12, 51, 34, 0.06), transparent 42%);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--brand-accent);
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', 'Noto Sans Devanagari', Georgia, serif;
+}
+
+/* Tactile bespoke cards with subtle 3D elevation */
+.bhu-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 8px 24px -14px rgba(12, 51, 34, 0.16),
+    0 2px 6px -2px rgba(24, 34, 28, 0.06);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+  transform: translateZ(0);
+}
+
+.bhu-card:hover {
+  border-color: #c6beab;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 22px 42px -18px rgba(12, 51, 34, 0.24),
+    0 6px 14px -6px rgba(196, 106, 38, 0.14);
+}
+
+/* 3D Perspective Utility */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.tilt-shell {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-rise {
+  animation: riseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateY(-8deg) rotateX(4deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotateY(-4deg) rotateX(6deg);
+  }
+}
+
+.animate-float-3d {
+  animation: floatSlow 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* Subtle topographic land contour lines */
+.bg-contours {
+  background-image:
+    repeating-radial-gradient(circle at 80% 30%, rgba(255,255,255,0.05) 0 1px, transparent 1px 28px),
+    linear-gradient(145deg, #0b2c1d 0%, #103e2a 55%, #194d34 100%);
+}
+
+.bhu-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white transition min-h-[48px] disabled:opacity-60 disabled:cursor-not-allowed;
+  background: linear-gradient(180deg, #165237 0%, #0c3322 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 8px 18px -8px rgba(12, 51, 34, 0.55);
+}
+
+.bhu-btn-primary:hover {
+  background: linear-gradient(180deg, #1b6343 0%, #0f3f2a 100%);
+  transform: translateY(-1px);
+}
+
+.bhu-btn-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.bhu-btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition min-h-[48px];
+  background: linear-gradient(180deg, #d6762e 0%, #b55718 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.22) inset, 0 10px 20px -10px rgba(181, 87, 24, 0.55);
+}
+
+.bhu-btn-accent:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.bhu-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition min-h-[48px];
+  background: #fffdf8;
+  color: #0c3322;
+  border: 1.5px solid #0c3322;
+}
+
+.bhu-btn-secondary:hover {
+  background: #f0ebe1;
+  transform: translateY(-1px);
+}
+
+.bhu-btn-soft {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition min-h-[44px];
+  background: #efeae0;
+  color: #163022;
+  border: 1px solid #dfd8c9;
+}
+
+.bhu-btn-soft:hover {
+  background: #e6dfd1;
+}
+
+.bhu-input {
+  @apply w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[#18221c] placeholder:text-slate-400 transition min-h-[46px];
+  border: 1.5px solid #d5cfc0;
+  font-size: 16px; /* Prevents iOS Safari auto-zoom on focus! */
+}
+
+@media (min-width: 640px) {
+  .bhu-input {
+    font-size: 0.875rem;
+  }
+}
+
+.bhu-input:focus {
+  border-color: #165237;
+  box-shadow: 0 0 0 3px rgba(22, 82, 55, 0.12);
+}
+
+.bhu-label {
+  @apply mb-1.5 block text-xs sm:text-sm font-bold text-[#1d2c23];
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.leaflet-container {
+  font-family: 'Noto Sans Devanagari', 'Inter', sans-serif !important;
+  z-index: 1;
+}
